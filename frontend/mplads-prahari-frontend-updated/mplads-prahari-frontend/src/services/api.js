@@ -1,0 +1,1 @@
+import axios from "axios";export const api=axios.create({baseURL:import.meta.env.VITE_API_URL||"http://localhost:8000"});export const endpoints={dashboard:"/api/dashboard/stats",projects:"/api/projects",alerts:"/api/alerts",risk:"/api/risk",trends:"/api/trends/expenditure",assets:"/api/assets",vendors:"/api/vendors",agencies:"/api/agencies",compliance:"/api/compliance"};

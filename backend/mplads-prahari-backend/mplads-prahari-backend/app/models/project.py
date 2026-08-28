@@ -1,0 +1,35 @@
+from sqlalchemy import Column, Integer, String, Float, Date, Boolean, ForeignKey, Text
+from sqlalchemy.orm import relationship
+from app.database import Base
+
+class Project(Base):
+    __tablename__ = "projects"
+    id = Column(Integer, primary_key=True)
+    project_code = Column(String(50), unique=True, index=True, nullable=False)
+    name = Column(String(300), nullable=False)
+    description = Column(Text, default="")
+    state = Column(String(100), index=True)
+    district = Column(String(100), index=True)
+    constituency = Column(String(150), index=True)
+    mp = Column(String(200), index=True)
+    agency_id = Column(Integer, ForeignKey("agencies.id"), nullable=True)
+    vendor_id = Column(Integer, ForeignKey("vendors.id"), nullable=True)
+    status = Column(String(50), index=True)
+    sanctioned_amount = Column(Float, default=0)
+    estimated_cost = Column(Float, default=0)
+    expenditure = Column(Float, default=0)
+    approval_date = Column(Date, nullable=True)
+    start_date = Column(Date, nullable=True)
+    completion_date = Column(Date, nullable=True)
+    expected_completion_date = Column(Date, nullable=True)
+    progress_percent = Column(Float, default=0)
+    is_demo = Column(Boolean, default=True)
+    data_quality_score = Column(Float, default=100)
+    agency = relationship("Agency", back_populates="projects")
+    vendor = relationship("Vendor", back_populates="projects", foreign_keys=[vendor_id])
+    payments = relationship("Payment", back_populates="project", cascade="all, delete-orphan")
+    risk_score = relationship("RiskScore", back_populates="project", uselist=False, cascade="all, delete-orphan")
+    anomalies = relationship("Anomaly", back_populates="project", cascade="all, delete-orphan")
+    evidence = relationship("Evidence", back_populates="project", cascade="all, delete-orphan")
+    alerts = relationship("Alert", back_populates="project", cascade="all, delete-orphan")
+    case = relationship("Case", back_populates="project", uselist=False)
